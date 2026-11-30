@@ -107,6 +107,7 @@ footer{margin-top:44px;color:var(--mute);font-size:.95rem}
   <div class="main">
   <nav class="tabs">
     <button id="tab-liste" aria-pressed="true">Niveaux</button>
+    <button id="tab-legacy" aria-pressed="false">Legacy</button>
     <button id="tab-joueurs" aria-pressed="false">Joueurs</button>
     <button id="tab-verifs" aria-pressed="false">Vérifications</button>
   </nav>
@@ -142,7 +143,30 @@ let D = {
   CHANGELOG: typeof CHANGELOG !== "undefined" ? CHANGELOG : []
 };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pts = rank => Math.round(D.SITE.maxPoints * Math.pow(D.SITE.decay, rank - 1) * 100) / 100;
+// Points officiels de Pointercrate pour une complétion à 100 %, du n°1 au n°150 (relevés sur pointercrate.com/demonlist).
+// Au-delà du rang 150, un niveau est « legacy » : 0 point.
+const POINTS_TABLE = [
+  350.00, 331.71, 313.42, 291.70, 271.78, 253.53, 236.80, 221.47, 207.42, 194.54,
+  182.73, 171.91, 161.99, 152.89, 144.56, 136.92, 129.92, 123.50, 117.62, 112.23,
+  110.81, 109.39, 107.99, 106.61, 105.24, 103.88, 102.54, 101.21, 99.89, 98.58,
+  97.29, 96.01, 94.75, 93.49, 92.25, 89.95, 87.73, 85.58, 83.51, 81.51,
+  79.58, 77.72, 75.92, 74.19, 72.52, 70.90, 69.34, 67.83, 66.38, 64.98,
+  63.62, 62.31, 61.05, 59.83, 58.66, 57.60, 56.47, 55.37, 54.30, 53.26,
+  52.25, 51.26, 50.30, 49.37, 48.46, 47.57, 46.71, 45.87, 45.06, 44.26,
+  43.49, 42.74, 42.01, 41.30, 40.60, 39.93, 39.27, 38.63, 38.01, 37.41,
+  36.82, 36.24, 35.69, 35.14, 34.61, 34.10, 33.60, 33.11, 32.64, 32.18,
+  31.73, 31.29, 30.87, 30.45, 30.05, 29.66, 29.28, 28.91, 28.55, 28.19,
+  27.85, 27.52, 27.19, 26.88, 26.57, 26.27, 25.98, 25.70, 25.42, 25.16,
+  24.90, 24.64, 24.39, 24.15, 23.92, 23.69, 23.47, 23.26, 23.05, 22.84,
+  22.64, 22.45, 22.26, 22.08, 21.90, 21.73, 21.56, 21.39, 21.23, 21.08,
+  20.92, 20.78, 20.63, 20.49, 20.36, 20.23, 20.10, 19.97, 19.85, 19.73,
+  19.62, 19.50, 19.39, 19.29, 19.18, 19.08, 18.99, 18.89, 18.80, 18.71
+];
+const pts = rank => POINTS_TABLE[rank - 1] ?? 0;
+// Les records partiels (progrès) ne comptent que sur la « main list » (n°1 à 75). Modifiable : SITE.mainListSize
+// La liste officielle compte 150 niveaux. À partir du rang 151, un niveau passe automatiquement dans l’onglet Legacy (0 point).
+const LIST_SIZE = POINTS_TABLE.length;
+const mainSize = () => (typeof D.SITE.mainListSize === "number") ? D.SITE.mainListSize : 75;
 const ytId = u => { const m = /(?:youtu\.be\/|v=|embed\/)([\w-]{11})/.exec(u || ""); return m ? m[1] : null; };
 const safeUrl = u => /^https?:\/\//.test(u || "") ? u : "";
 const link = (u, label) => safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${label}</a>` : "";
@@ -167,7 +191,7 @@ const ordinal = n => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n
 })();
 
 const h = location.hash.slice(1);
-const hashTabs = { joueurs: "joueurs", verifications: "verifs", upcoming: "verifs" };
+const hashTabs = { joueurs: "joueurs", verifications: "verifs", upcoming: "verifs", legacy: "legacy" };
 let tab = hashTabs[h] || "liste";
 
 // Part des points gagnée avec un « progrès » (record partiel). Modifiable dans data.js : SITE.partialShare
@@ -180,13 +204,14 @@ function computePlayers() {
   const get = n => map[n] || (map[n] = { name: n, points: 0, verified: [], beaten: [], progress: [] });
   D.LEVELS.forEach((l, i) => {
     const rank = i + 1, p = pts(rank);
+    if (rank > LIST_SIZE) return; // niveaux legacy : aucun point
     if (l.verifier) { const pl = get(l.verifier); pl.points += p; pl.verified.push({ l, rank, p }); }
     // meilleur record de chaque joueur sur ce niveau (le 100 % passe avant un progrès)
     const best = {};
     (l.records || []).forEach(r => {
       if (r.player === l.verifier) return; // pas de double comptage
       const full = isFull(r);
-      if (!full && !(l.minPercent && r.percent >= l.minPercent)) return; // progrès sous le minimum : 0 point
+      if (!full && !(l.minPercent && rank <= mainSize() && r.percent >= l.minPercent)) return; // progrès sous le minimum : 0 point
       const cur = best[r.player];
       if (!cur || (full && !cur.full) || (!full && !cur.full && r.percent > cur.r.percent)) best[r.player] = { r, full };
     });
@@ -199,8 +224,9 @@ function computePlayers() {
   return Object.values(map).sort((a, b) => b.points - a.points);
 }
 
-function ptsLine(l, p) {
-  return l.minPercent
+function ptsLine(l, p, rank) {
+  if (rank > LIST_SIZE) return "Liste legacy : ne rapporte aucun point";
+  return l.minPercent && rank <= mainSize()
     ? `${(p * PARTIAL).toFixed(2)} (${esc(l.minPercent)}%) — ${p.toFixed(2)} (100%) points`
     : `${p.toFixed(2)} points`;
 }
@@ -217,7 +243,7 @@ function levelHTML(l, i) {
     `<li><strong>${ordinal(k + 1)} victor</strong> : ${esc(r.player)} <span class="mute">${esc(r.date || "")}</span> ${link(r.video, "vidéo")}</li>`).join("");
   const prog = part.map(r =>
     `<li><strong>${esc(r.percent)}%</strong> : ${esc(r.player)} <span class="mute">${esc(r.date || "")}</span> ${link(r.video, "vidéo")}${r.percent >= l.minPercent ? ` <span class="mute">+${(p * PARTIAL).toFixed(2)} pts</span>` : ` <span class="mute">(sous le minimum)</span>`}</li>`).join("");
-  const progSection = l.minPercent
+  const progSection = l.minPercent && rank <= mainSize()
     ? `<h3>Progrès (à partir de ${esc(l.minPercent)}%)</h3>
       <p class="mute">Atteindre ${esc(l.minPercent)}% du niveau rapporte ${Math.round(PARTIAL * 100)}% des points.</p>
       ${prog ? `<ul>${prog}</ul>` : `<p class="mute">Aucun progrès enregistré.</p>`}`
@@ -228,7 +254,7 @@ function levelHTML(l, i) {
       <div class="info">
         <h2 class="title">#${rank} – ${esc(l.name)}</h2>
         <p class="by">publié par <u>${esc(l.creator)}</u></p>
-        <p class="pts">${ptsLine(l, p)}</p>
+        <p class="pts">${ptsLine(l, p, rank)}</p>
       </div>
     </summary>
     <div class="detail">
@@ -241,6 +267,11 @@ function levelHTML(l, i) {
       <h3>Records (${full.length})</h3>
       ${recs ? `<ul>${recs}</ul>` : `<p class="mute">Personne n’a encore battu ce niveau.</p>`}
       ${progSection}
+      ${rank > LIST_SIZE
+        ? `<h3>Liste legacy</h3><p class="mute">Ce niveau est au-delà du top ${LIST_SIZE} : il ne rapporte plus de points.</p>`
+        : rank > mainSize()
+          ? `<h3>Progrès</h3><p class="mute">Au-delà du top ${mainSize()}, la règle des ${Math.round(PARTIAL * 100)}% ne s’applique plus : seules les complétions à 100% rapportent des points.</p>`
+          : ""}
     </div>
   </details>`;
 }
@@ -313,12 +344,46 @@ const ICONS = {
   del:  { cls: "del",  svg: '<path d="M5 10h14v4H5z"/>' }
 };
 
-function changeHTML(c) {
-  const names = D.LEVELS.map(l => l.name);
-  const idx = names.indexOf(c.level);
-  // « au-dessus de » = le niveau juste après dans la liste ; « en dessous de » = le niveau juste avant
-  const above = c.above ?? (idx >= 0 && idx < names.length - 1 ? names[idx + 1] : null);
-  const below = c.below ?? (idx > 0 ? names[idx - 1] : null);
+// Changements triés du plus récent au plus ancien (à date égale, l’ordre du tableau CHANGELOG est conservé)
+function sortedChanges() {
+  return D.CHANGELOG.map((c, i) => [c, i])
+    .sort((a, b) => String(b[0].date || "").localeCompare(String(a[0].date || "")) || a[1] - b[1])
+    .map(([c]) => c);
+}
+
+// Reconstitue la liste « à l’époque » de chaque changement : on part de la liste actuelle
+// et on défait les changements un par un, du plus récent au plus ancien.
+// Ainsi les voisins (au-dessus / en dessous) restent exacts même si la liste bouge ensuite,
+// et deux niveaux portant le même nom ne sont pas confondus.
+function changeContexts(sorted) {
+  const S = D.LEVELS.map(l => ({ name: l.name, id: l.id, creator: l.creator }));
+  // noms portés par plusieurs niveaux de la liste actuelle : on ajoute alors le créateur pour les distinguer
+  const count = {};
+  D.LEVELS.forEach(l => { count[l.name] = (count[l.name] || 0) + 1; });
+  return sorted.map(c => {
+    const same = x => x && x.name === c.level && (c.id == null || String(x.id) === String(c.id));
+    const lab = x => x ? (count[x.name] > 1 && x.creator ? `${x.name} (${x.creator})` : x.name) : null;
+    let i = -1;
+    if (c.to != null) i = same(S[c.to - 1]) ? c.to - 1 : S.findIndex(same);
+    const ctx = { self: c.level, above: null, below: null };
+    if (i >= 0) {
+      ctx.self = lab(S[i]);
+      ctx.above = lab(S[i + 1]);   // « au-dessus de » = le niveau juste après dans la liste
+      ctx.below = lab(S[i - 1]);   // « en dessous de » = le niveau juste avant
+    } else if (c.to == null && c.from != null) {   // retrait : voisins à la place laissée vide
+      ctx.above = lab(S[c.from - 1]);
+      ctx.below = lab(S[c.from - 2]);
+    }
+    // on défait ce changement pour remonter dans le temps
+    const gone = i >= 0 ? S.splice(i, 1)[0] : null;
+    if (c.from != null) S.splice(Math.max(0, c.from - 1), 0, gone || { name: c.level, id: c.id });
+    return { c, ctx };
+  });
+}
+
+function changeHTML(c, ctx) {
+  const above = c.above ?? ctx.above;
+  const below = c.below ?? ctx.below;
   const hasFrom = c.from != null, hasTo = c.to != null;
   let kind, what;
   if (!hasFrom && hasTo) { kind = "add"; what = `placé à #${esc(c.to)}`; }
@@ -331,15 +396,13 @@ function changeHTML(c) {
   const ic = ICONS[kind];
   return `<li class="chg">
     <span class="ic ${ic.cls}" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">${ic.svg}</svg></span>
-    <div><strong>${esc(c.level)}</strong> <span class="mute">${what}${near.length ? ", " + near.join(", ") : ""}</span>
+    <div><strong>${esc(ctx.self)}</strong> <span class="mute">${what}${near.length ? ", " + near.join(", ") : ""}</span>
     ${date ? `<div class="when">${date}</div>` : ""}</div>
   </li>`;
 }
 
 function renderChanges() {
-  const list = D.CHANGELOG.map((c, i) => [c, i])
-    .sort((a, b) => String(b[0].date || "").localeCompare(String(a[0].date || "")) || a[1] - b[1])
-    .map(([c]) => changeHTML(c)).join("");
+  const list = changeContexts(sortedChanges()).map(x => changeHTML(x.c, x.ctx)).join("");
   $("#changes").innerHTML = list || `<li class="mute">Aucun changement pour le moment.</li>`;
 }
 
@@ -379,9 +442,10 @@ async function refresh() {
 function render() {
   const q = $("#search").value.trim().toLowerCase();
   let html = "";
-  if (tab === "liste") {
+  if (tab === "liste" || tab === "legacy") {
     html = D.LEVELS.map((l, i) => [l, i])
-      .filter(([l]) => !q || [l.name, l.creator, l.verifier].some(s => String(s).toLowerCase().includes(q)))
+      .filter(([l, i]) => (tab === "legacy" ? i >= LIST_SIZE : i < LIST_SIZE)
+        && (!q || [l.name, l.creator, l.verifier].some(s => String(s).toLowerCase().includes(q))))
       .map(([l, i]) => levelHTML(l, i)).join("");
   } else if (tab === "verifs") {
     const up = D.UPCOMING;
@@ -392,14 +456,16 @@ function render() {
       .filter(([p]) => !q || p.name.toLowerCase().includes(q))
       .map(([p, i]) => playerHTML(p, i)).join("");
   }
-  $("#out").innerHTML = html || `<p class="empty">Aucun résultat.</p>`;
+  $("#out").innerHTML = html || `<p class="empty">${tab === "legacy" && !q ? `Aucun niveau legacy pour le moment : un niveau y arrive automatiquement à partir du rang ${LIST_SIZE + 1}.` : "Aucun résultat."}</p>`;
   $("#tab-liste").setAttribute("aria-pressed", tab === "liste");
+  $("#tab-legacy").setAttribute("aria-pressed", tab === "legacy");
   $("#tab-joueurs").setAttribute("aria-pressed", tab === "joueurs");
   $("#tab-verifs").setAttribute("aria-pressed", tab === "verifs");
 }
 
 applySite();
 $("#tab-liste").onclick = () => { tab = "liste"; location.hash = "liste"; render(); };
+$("#tab-legacy").onclick = () => { tab = "legacy"; location.hash = "legacy"; render(); };
 $("#tab-joueurs").onclick = () => { tab = "joueurs"; location.hash = "joueurs"; render(); };
 $("#tab-verifs").onclick = () => { tab = "verifs"; location.hash = "verifications"; render(); };
 $("#search").oninput = render;
