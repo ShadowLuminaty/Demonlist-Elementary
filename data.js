@@ -517,14 +517,14 @@ const UPCOMING = [
     progress: "53, 51-100"
   }, 
   {
-    name: "Mariana",
-    creator: "bv57",
+    name: "Cataclysm",
+    creator: "Ggb0y",
     verifier: "ShadowLuminaty",
-    id: "144448963",
-    image: "https://i.ytimg.com/vi/YYJkU_rd6yQ/maxresdefault.jpg",
-    video: "https://www.youtube.com/watch?v=ol-8e55kESM",
+    id: "3979721",
+    image: "https://i.ytimg.com/vi/J90L73YOR3k/sddefault.jpg",
+    video: "https://www.youtube.com/watch?v=J90L73YOR3k",
     status: "En vérification",
-    progress: "12, 29-44, 75-100"
+    progress: "23, 43-63%, 63-100"
   }, 
 ];
 
