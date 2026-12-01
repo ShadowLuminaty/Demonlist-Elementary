@@ -524,7 +524,7 @@ const UPCOMING = [
     image: "https://i.ytimg.com/vi/J90L73YOR3k/sddefault.jpg",
     video: "https://www.youtube.com/watch?v=J90L73YOR3k",
     status: "En vérification",
-    progress: "41, 43-100"
+    progress: "41%x3, 43-100"
   }, 
 ];
 
