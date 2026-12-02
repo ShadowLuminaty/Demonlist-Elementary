@@ -552,6 +552,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-02-12", level: "Sparkling Hope", to: 9, above : "U L T R A  W I D E", below : "Fairydust" },  
   { date: "2026-02-12", level: "In Rainbows", to: 11, above : "CraZy", below : "Azure" },  
   { date: "2026-11-28", level: "Eyes in The Water", to: 37, above: "Shiver", below: "Limitless Space"},
   { date: "2026-11-28", level: "Limitless Space", to:  36, above: "Shiver", below: "Nebula" },
@@ -564,5 +565,5 @@ const CHANGELOG = [
   { date: "2026-11-25", level: "B", to:  21},  
   { date: "2026-11-25", level: "Netrunner", to: 26, above: "White Space", below: "Netrunner" },
   { date: "2026-11-24", level: "Netrunner", to: 25 },
-  { date: "2026-11-23", level: "fishbass", to: 5 },
+
 ];
