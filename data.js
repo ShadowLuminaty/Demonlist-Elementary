@@ -120,6 +120,16 @@ const LEVELS = [
     ]
   },
   {
+    name: "In Rainbows",
+    creator: "Lfritz",
+    verifier: "ShadowLuminaty",
+    id: "60084691",
+    video: "https://youtu.be/bC78T_4yd_U",
+    minPercent: 73,
+    records: [
+    ]
+  },  
+  {
     name: "Crazy",
     creator: "DavJT",
     verifier: "ShadowLuminaty",
@@ -532,6 +542,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-02-12", level: "In Rainbows", to: 11, above : "CraZy", below : "Azure" },  
   { date: "2026-11-28", level: "Eyes in The Water", to: 37, above: "Shiver", below: "Limitless Space"},
   { date: "2026-11-28", level: "Limitless Space", to:  36, above: "Shiver", below: "Nebula" },
   { date: "2026-11-28", level: "Recurrent", to:  25, above: "Azure Apex", below: "Neuf Cercles" }, 
@@ -544,5 +555,4 @@ const CHANGELOG = [
   { date: "2026-11-25", level: "Netrunner", to: 26, above: "White Space", below: "Netrunner" },
   { date: "2026-11-24", level: "Netrunner", to: 25 },
   { date: "2026-11-23", level: "fishbass", to: 5 },
-  { date: "2026-11-22", level: "Fairydust", to: 7 },
 ];
