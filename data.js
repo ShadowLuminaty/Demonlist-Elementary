@@ -97,7 +97,17 @@ const LEVELS = [
     minPercent: 66,
     records: [
     ]
-  }, 
+  },
+  {
+    name: "Sparkling Hope",
+    creator: "Vadi",
+    verifier: "ShadowLuminaty",
+    id: "62923992",
+    video: "https://youtu.be/NCeauVOnaRA",
+    minPercent: 75,
+    records: [
+    ]
+  },  
   {
     name: "U L T R A   W I D E",
     creator: "J27Blaze",
