@@ -414,6 +414,16 @@ const LEVELS = [
     ] 
   },
   {
+    name: "We of the future",
+    creator: "truongwf",
+    verifier: "Xxsvn",
+    id: "85689619",
+    video: "https://youtu.be/r8eQNznI3XI",
+    minPercent: 79,
+    records: [
+    ] 
+  },  
+  {
     name: "Limitless Space",
     creator: "YukiMasterGD",
     verifier: "Xxsvn",
@@ -552,6 +562,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-12-03", level: "We of the future", to: 38, above : "Limitless Space", below : "Nebula"  },
   { date: "2026-12-02", level: "Sparkling Hope", to: 9, above : "U L T R A  W I D E", below : "Fairydust" },  
   { date: "2026-12-02", level: "In Rainbows", to: 11, above : "CraZy", below : "Azure" },  
   { date: "2026-11-28", level: "Eyes in The Water", to: 37, above: "Shiver", below: "Limitless Space"},
@@ -564,6 +575,5 @@ const CHANGELOG = [
   { date: "2026-11-25", level: "Oxidize", to:  28, above: "White Space", below: "Netrunner" },
   { date: "2026-11-25", level: "B", to:  21},  
   { date: "2026-11-25", level: "Netrunner", to: 26, above: "White Space", below: "Netrunner" },
-  { date: "2026-11-24", level: "Netrunner", to: 25 },
 
 ];
