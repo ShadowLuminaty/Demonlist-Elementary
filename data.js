@@ -27,6 +27,16 @@ const LEVELS = [
     ]
   },
   {
+    name: "Cataclysm",
+    creator: "Ggb0y",
+    verifier: "ShadowLuminaty",
+    id: "3979721",
+    video: "https://youtu.be/JntXM60kVEg",
+    minPercent: 63,
+    records: [
+    ]
+  },   
+  {
     name: "Acu",
     creator: "neigefeu",
     verifier: "ShadowLuminaty",
@@ -546,22 +556,13 @@ const UPCOMING = [
     status: "En vérification",
     progress: "53, 51-100"
   }, 
-  {
-    name: "Cataclysm",
-    creator: "Ggb0y",
-    verifier: "ShadowLuminaty",
-    id: "3979721",
-    image: "https://i.ytimg.com/vi/J90L73YOR3k/sddefault.jpg",
-    video: "https://www.youtube.com/watch?v=J90L73YOR3k",
-    status: "En vérification",
-    progress: "67%x3, 17-100"
-  }, 
 ];
 
 const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-12-04", level: "Cataclysm", to: 2, above: "Acu", below: "Lost Love" },
   { date: "2026-12-03", level: "We of the future", to: 38, above : "Limitless Space", below : "Nebula"  },
   { date: "2026-12-02", level: "Sparkling Hope", to: 9, above : "U L T R A  W I D E", below : "Fairydust" },  
   { date: "2026-12-02", level: "In Rainbows", to: 11, above : "CraZy", below : "Azure" },  
@@ -574,6 +575,4 @@ const CHANGELOG = [
   { date: "2026-11-26", level: "Luminox Core", to:  28, above: "Oxidize", below: "Netrunner" },
   { date: "2026-11-25", level: "Oxidize", to:  28, above: "White Space", below: "Netrunner" },
   { date: "2026-11-25", level: "B", to:  21},  
-  { date: "2026-11-25", level: "Netrunner", to: 26, above: "White Space", below: "Netrunner" },
-
 ];
