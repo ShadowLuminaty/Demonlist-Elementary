@@ -233,6 +233,7 @@ const LEVELS = [
     video: "https://youtu.be/zjdg0GbU8K4",
     minPercent: 69,
     records: [
+      { player: "DraNoX", video: "https://youtu.be/PjDNmVsPChk", date: "2026-05-12" },      
     ]
   },
   {
