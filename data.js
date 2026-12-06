@@ -97,7 +97,18 @@ const LEVELS = [
     minPercent: 65,
     records: [
     ]
-  }, 
+  },
+  {
+    name: "J U N I R Y",
+    creator: "arikku",
+    verifier: "garyv9",
+    id: "153182742",
+    video: "https://youtu.be/JLlbVM7Wr9o",
+    minPercent: 71,
+    records: [
+      { player: "ShadowLuminaty", video: "https://youtu.be/JLlbVM7Wr9o", date: "2026-12-06" }      
+    ]
+  },
   {
     name: "Fairydust",
     creator: "mkComic",
@@ -563,6 +574,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-12-06", level: "j u n i r y", to:  9, above: "Fairydust", below: "Poltergeist" },
   { date: "2026-12-04", level: "Cataclysm", to: 2, above: "Acu", below: "Lost Love" },
   { date: "2026-12-03", level: "We of the future", to: 38, above : "Limitless Space", below : "Nebula"  },
   { date: "2026-12-02", level: "Sparkling Hope", to: 9, above : "U L T R A  W I D E", below : "Fairydust" },  
@@ -575,5 +587,4 @@ const CHANGELOG = [
   { date: "2026-11-27", level: "Kickback", to:  27, above: "Netrunner", below: "Netrunner" },
   { date: "2026-11-26", level: "Luminox Core", to:  28, above: "Oxidize", below: "Netrunner" },
   { date: "2026-11-25", level: "Oxidize", to:  28, above: "White Space", below: "Netrunner" },
-  { date: "2026-11-25", level: "B", to:  21},  
 ];
