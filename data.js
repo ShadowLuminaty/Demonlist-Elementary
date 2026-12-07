@@ -547,6 +547,7 @@ const UPCOMING = [
     video: "https://www.youtube.com/watch?v=nytoQIh1HXk",
     status: "En vérification",
     progress: "69%, 32-100",
+    top: "?"
   },
   {
     name: "KISMET",
@@ -557,6 +558,7 @@ const UPCOMING = [
     video: "https://www.youtube.com/watch?v=sLf9Vc02i9k",
     status: "En vérification",
     progress: "50%, 50-100",
+    top: "?"
   },
   {
     name: "Take my Hand",
@@ -576,7 +578,8 @@ const UPCOMING = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXN_PMnddIXr6dXdMN_Qg6-HQ3mFP6xQDOyBLUIS4Q_g&s=10",
     video: "",
     status: "En vérification",
-    progress: ""
+    progress: "",
+    top :"3-5"
   }, 
 ];
 
