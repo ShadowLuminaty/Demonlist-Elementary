@@ -46,6 +46,7 @@ summary::-webkit-details-marker{display:none}
 .title{margin:0;font:700 clamp(1.4rem,3vw,1.9rem)/1.2 var(--font);overflow-wrap:anywhere}
 .by{margin:6px 0 2px;font-weight:700;font-size:1.1rem}
 .by u{text-decoration:none;border-bottom:1px dotted var(--mute)}
+.plan{margin:6px 0 0;font-weight:700;color:var(--accent)}
 .pts{margin:2px 0 0;color:var(--mute);font-size:.95rem}
 
 .detail{padding:6px 26px 24px;border-top:1px dashed var(--line)}
@@ -299,6 +300,8 @@ function playerHTML(p, i) {
 }
 
 function upcomingHTML(u) {
+  // placement prévu : top: 10, top: "5-10" ou top: "top 10" fonctionnent tous
+  const top = (u.top != null && String(u.top).trim() !== "") ? String(u.top).replace(/^\s*top\s*/i, "").trim() : "";
   const vid = ytId(u.video);
   const img = imgSrc(u.image);
   const thumbSrc = img || (vid ? `https://img.youtube.com/vi/${vid}/mqdefault.jpg` : "");
@@ -321,6 +324,7 @@ function upcomingHTML(u) {
         <h2 class="title">${esc(u.name)}</h2>
         <p class="by">publié par <u>${esc(u.creator)}</u></p>
         <p class="pts">${esc(u.status || "En vérification")} — vérifié par ${esc(u.verifier)}</p>
+        ${top ? `<p class="plan">Prévu top ${esc(top)}</p>` : ""}
       </div>
     </summary>
     <div class="detail">
@@ -329,6 +333,7 @@ function upcomingHTML(u) {
       <ul>
         <li>Créateur : ${esc(u.creator)}</li>
         <li>Vérificateur : ${esc(u.verifier)}</li>
+        ${top ? `<li>Placement prévu : top ${esc(top)}</li>` : ""}
         ${u.progress != null ? `<li>Progression du vérificateur : ${esc(u.progress)}${/\d$/.test(String(u.progress)) ? "%" : ""}</li>` : ""}
         <li>ID du niveau : ${esc(u.id)}</li>
       </ul>
