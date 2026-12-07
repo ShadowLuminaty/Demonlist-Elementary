@@ -569,14 +569,14 @@ const UPCOMING = [
     progress: "52"
   },
   {
-    name: "MikuMikuMikuMiku",
-    creator: "OddMod",
+    name: "Heliopolis Nerfed",
+    creator: "Lukass295",
     verifier: "ShadowLuminaty",
-    id: "82824219",
-    image: "https://i.ytimg.com/vi/VQOJ_SZ0Nto/maxresdefault.jpg",
-    video: "https://www.youtube.com/watch?v=VQOJ_SZ0Nto",
+    id: "141178018",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXN_PMnddIXr6dXdMN_Qg6-HQ3mFP6xQDOyBLUIS4Q_g&s=10",
+    video: "",
     status: "En vérification",
-    progress: "53, 51-100"
+    progress: ""
   }, 
 ];
 
