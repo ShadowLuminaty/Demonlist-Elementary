@@ -578,7 +578,7 @@ const UPCOMING = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXN_PMnddIXr6dXdMN_Qg6-HQ3mFP6xQDOyBLUIS4Q_g&s=10",
     video: "",
     status: "En vérification",
-    progress: "",
+    progress: "13%, 33-65%, 65-100",
     top :"1-3"
   }, 
 ];
