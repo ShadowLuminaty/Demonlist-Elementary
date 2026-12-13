@@ -571,15 +571,15 @@ const UPCOMING = [
     progress: "52"
   },
   {
-    name: "Heliopolis Nerfed",
-    creator: "Lukass295",
+    name: "Heliopolis Nerfed (Shadow Version)",
+    creator: "ShadowLuminaty",
     verifier: "ShadowLuminaty",
-    id: "141178018",
+    id: "?",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXN_PMnddIXr6dXdMN_Qg6-HQ3mFP6xQDOyBLUIS4Q_g&s=10",
     video: "",
     status: "En vérification",
-    progress: "13%, 33-65%, 65-100",
-    top :"1-3"
+    progress: "",
+    top :"1"
   }, 
 ];
 
