@@ -573,8 +573,8 @@ const UPCOMING = [
   {
     name: "Heliopolis Nerfed (Shadow Version)",
     creator: "ShadowLuminaty",
-    verifier: "ShadowLuminaty",
-    id: "?",
+    verifier: "Vérification Ouverte",
+    id: "153983791",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXN_PMnddIXr6dXdMN_Qg6-HQ3mFP6xQDOyBLUIS4Q_g&s=10",
     video: "",
     status: "En vérification",
