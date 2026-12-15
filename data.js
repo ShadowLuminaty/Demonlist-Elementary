@@ -561,14 +561,14 @@ const UPCOMING = [
     top: "?"
   },
   {
-    name: "Take my Hand",
-    creator: "LewinGD",
+    name: "Dashv2",
+    creator: "BlueLite",
     verifier: "Ayolos73",
-    id: "146273838",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQteAJITATpxQppUEPwXWhGxMWTq0x_JpFlk1-W12K5oA&s=10",
-    video: "https://www.youtube.com/watch?v=h_8U2W0pAJs",
+    id: "100417573",
+    image: "https://i.ytimg.com/vi/UQZb6TFqPe0/maxresdefault.jpg",
+    video: "https://www.youtube.com/watch?v=UQZb6TFqPe0",
     status: "En vérification",
-    progress: "100"
+    progress: "39"
   },
   {
     name: "Heliopolis Nerfed (Shadow Version)",
