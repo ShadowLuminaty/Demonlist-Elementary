@@ -568,7 +568,7 @@ const UPCOMING = [
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQteAJITATpxQppUEPwXWhGxMWTq0x_JpFlk1-W12K5oA&s=10",
     video: "https://www.youtube.com/watch?v=h_8U2W0pAJs",
     status: "En vérification",
-    progress: "52"
+    progress: "100"
   },
   {
     name: "Heliopolis Nerfed (Shadow Version)",
