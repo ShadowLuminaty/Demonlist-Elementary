@@ -568,7 +568,7 @@ const UPCOMING = [
     image: "https://i.ytimg.com/vi/UQZb6TFqPe0/maxresdefault.jpg",
     video: "https://www.youtube.com/watch?v=UQZb6TFqPe0",
     status: "En vérification",
-    progress: "39"
+    progress: "48"
   },
   {
     name: "Heliopolis Nerfed (Shadow Version)",
