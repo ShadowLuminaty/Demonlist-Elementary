@@ -484,6 +484,16 @@ const LEVELS = [
     minPercent: 44,
     records: [
     ] 
+  },
+  {
+    name: "ISpyWithMyLittleEye",
+    creator: "Voxicat",
+    verifier: "Ayolos73",
+    id: "89886591",
+    video: "https://youtu.be/xLMkfAVHMgU",
+    minPercent: 64,
+    records: [
+    ] 
   },  
   {
     name: "Shiver",
