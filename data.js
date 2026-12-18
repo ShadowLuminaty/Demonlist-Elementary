@@ -216,6 +216,16 @@ const LEVELS = [
     ] 
   },
   {
+    name: "lochness",
+    creator: "SundayGMD",
+    verifier: "ShadowLuminaty",
+    id: "105448036",
+    video: "https://youtu.be/62GpqiJ7beI",
+    minPercent: 68,
+    records: [
+    ] 
+  },
+  {
     name: "Gy",
     creator: "An Gyung",
     verifier: "Xxsvn",
@@ -565,6 +575,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-12-18", level: "lochness", to:  20, above: "Gy", below: "Mechanical RootS" },  
   { date: "2026-12-06", level: "Acropolis", to:  4, above: "Nilscapes", below: "Acu" },
   { date: "2026-12-06", level: "j u n i r y", to:  9, above: "Fairydust", below: "Poltergeist" },
   { date: "2026-12-04", level: "Cataclysm", to: 2, above: "Acu", below: "Lost Love" },
@@ -577,5 +588,4 @@ const CHANGELOG = [
   { date: "2026-11-28", level: "Mechanical RootS", to:  14, above: "Gy", below: "white women" },  
   { date: "2026-11-27", level: "Kingdom", to:  27, above: "Kickback", below: "Netrunner" },
   { date: "2026-11-27", level: "Kickback", to:  27, above: "Netrunner", below: "Netrunner" },
-  { date: "2026-11-26", level: "Luminox Core", to:  28, above: "Oxidize", below: "Netrunner" },
 ];
