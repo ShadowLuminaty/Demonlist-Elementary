@@ -400,6 +400,16 @@ const LEVELS = [
     ]
   },
   {
+    name: "Take My Hand",
+    creator: "LewinGD",
+    verifier: "Ayolos73",
+    id: "146273838",
+    video: "https://www.youtube.com/watch?v=sZfed2sOxGs",
+    minPercent: 59,
+    records: [
+    ]
+  },  
+  {
     name: "Kickback",
     creator: "Wolvyy",
     verifier: "Xxsvn",
@@ -505,6 +515,16 @@ const LEVELS = [
     records: [
     ] 
   },
+  {
+    name: "Xstep v2",
+    creator: "NePtunE",
+    verifier: "Ayolos73",
+    id: "341613",
+    video: "https://www.youtube.com/watch?v=gn0ZQXM8eiw",
+    minPercent: 67,
+    records: [
+    ] 
+  },  
   {
     name: "ISpyWithMyLittleEye",
     creator: "Voxicat",
