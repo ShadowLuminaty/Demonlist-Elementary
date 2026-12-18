@@ -490,7 +490,7 @@ const LEVELS = [
     creator: "Voxicat",
     verifier: "Ayolos73",
     id: "89886591",
-    video: "https://youtu.be/xLMkfAVHMgU",
+    video: "https://www.youtube.com/watch?v=3jad-bXAodU",
     minPercent: 64,
     records: [
     ] 
