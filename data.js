@@ -444,6 +444,16 @@ const LEVELS = [
     ]
   },
   {
+    name: "Broken Roulette",
+    creator: "NoFlix",
+    verifier: "ShadowLuminaty",
+    id: "86650731",
+    video: "https://youtu.be/u6wdnqwIMhg",
+    minPercent: 60,
+    records: [
+    ]
+  },  
+  {
     name: "Nebula",
     creator: "SouneX",
     verifier: "Xxsvn",
@@ -585,6 +595,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-12-18", level: "Broken Roulette", to:  41, above: "Nebula", below: "White Space" },  
   { date: "2026-12-18", level: "ISpyWithMyLittleEye", to:  44, above: "Shiver", below: "Eyes in the Water" },  
   { date: "2026-12-18", level: "lochness", to:  20, above: "Gy", below: "Mechanical RootS" },  
   { date: "2026-12-06", level: "Acropolis", to:  4, above: "Nilscapes", below: "Acu" },
@@ -597,5 +608,4 @@ const CHANGELOG = [
   { date: "2026-11-28", level: "Limitless Space", to:  36, above: "Shiver", below: "Nebula" },
   { date: "2026-11-28", level: "Recurrent", to:  25, above: "Azure Apex", below: "Neuf Cercles" }, 
   { date: "2026-11-28", level: "Mechanical RootS", to:  14, above: "Gy", below: "white women" },  
-  { date: "2026-11-27", level: "Kingdom", to:  27, above: "Kickback", below: "Netrunner" },
 ];
