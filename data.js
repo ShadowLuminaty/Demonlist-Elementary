@@ -503,6 +503,7 @@ const LEVELS = [
     video: "https://www.youtube.com/watch?v=3jad-bXAodU",
     minPercent: 64,
     records: [
+      { player: "ShadowLuminaty", video: "", date: "2026-12-18" },
     ] 
   },  
   {
