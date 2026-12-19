@@ -629,7 +629,18 @@ const UPCOMING = [
     status: "En vérification",
     progress: "",
     top :"1"
-  }, 
+  },
+  {
+    name: "Shitty Kocmoc Unleashed",
+    creator: "Rookie GD",
+    verifier: "Vérification Ouverte",
+    id: "103713927",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM5NJ9_Sxc87mId8PYeviZBW8Gq8C5Kl_WPwrCJl0jnQ&s=10",
+    video: "",
+    status: "En vérification",
+    progress: "",
+    top :"2-4"
+  },  
 ];
 
 const CHANGELOG = [
