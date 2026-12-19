@@ -637,7 +637,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
   { date: "2026-12-19", level: "Fij 13", to: 11},
-  { date: "2026-12-19", level: "j u n i r y", down: 10, to: 13},
+  { date: "2026-12-19", level: "j u n i r y", from: 10, to: 13},
   { date: "2026-12-19", level: "Take My Hand", to:  37},
   { date: "2026-12-19", level: "Xstep v2", to:  46},
   { date: "2026-12-18", level: "Deadlocked", to:  31},    
