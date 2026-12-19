@@ -107,18 +107,7 @@ const LEVELS = [
     minPercent: 65,
     records: [
     ]
-  },
-  {
-    name: "J U N I R Y",
-    creator: "arikku",
-    verifier: "garyv9",
-    id: "153182742",
-    video: "https://youtu.be/JLlbVM7Wr9o",
-    minPercent: 71,
-    records: [
-      { player: "ShadowLuminaty", video: "https://youtu.be/JLlbVM7Wr9o", date: "2026-12-06" }      
-    ]
-  },
+  }, 
   {
     name: "Fairydust",
     creator: "mkComic",
@@ -129,6 +118,16 @@ const LEVELS = [
     records: [
     ]
   },
+  {
+    name: "Fij 13",
+    creator: "Fij8",
+    verifier: "garyv9",
+    id: "146215564",
+    video: "https://youtu.be/4Zplvdma55k",
+    minPercent: 62,
+    records: [
+    ]
+  },   
   {
     name: "Sparkling Hope",
     creator: "Vadi",
@@ -148,6 +147,17 @@ const LEVELS = [
     minPercent: 52,
     records: [
       { player: "ShadowLuminaty", video: "", date: "" }
+    ]
+  },
+  {
+    name: "J U N I R Y",
+    creator: "arikku",
+    verifier: "garyv9",
+    id: "153182742",
+    video: "https://youtu.be/FtXYky0awqs",
+    minPercent: 71,
+    records: [
+      { player: "ShadowLuminaty", video: "https://youtu.be/JLlbVM7Wr9o", date: "2026-12-06" }      
     ]
   },
   {
@@ -626,6 +636,8 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-12-19", level: "Fij 13", to: 11},
+  { date: "2026-12-19", level: "j u n i r y", down: 13},
   { date: "2026-12-19", level: "Take My Hand", to:  37},
   { date: "2026-12-19", level: "Xstep v2", to:  46},
   { date: "2026-12-18", level: "Deadlocked", to:  31},    
@@ -637,6 +649,4 @@ const CHANGELOG = [
   { date: "2026-12-04", level: "Cataclysm", to: 2, above: "Acu", below: "Lost Love" },
   { date: "2026-12-03", level: "We of the future", to: 38, above : "Limitless Space", below : "Nebula"  },
   { date: "2026-12-02", level: "Sparkling Hope", to: 9, above : "U L T R A  W I D E", below : "Fairydust" },  
-  { date: "2026-12-02", level: "In Rainbows", to: 11, above : "CraZy", below : "Azure" },  
-  { date: "2026-11-28", level: "Eyes in The Water", to: 37, above: "Shiver", below: "Limitless Space"},
 ];
