@@ -399,6 +399,16 @@ const LEVELS = [
     ]
   },
   {
+    name: "Blackfire Backfire (Normal Route)",
+    creator: "kira9999",
+    verifier: "Ayolos73",
+    id: "143231051",
+    video: "https://youtu.be/ARMOHGmK50Q",
+    minPercent: 61,
+    records: [
+    ]
+  },
+  {
     name: "Kingdom",
     creator: "Cyanboi",
     verifier: "DraNoX",
