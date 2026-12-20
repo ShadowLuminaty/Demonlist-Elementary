@@ -657,6 +657,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-12-20", level: "Blackfire Backfire (Normal Route)", to: 37, above : "Kingdom", below : "Netrunner (Optation)" },  
   { date: "2026-12-19", level: "Fij 13", to: 11},
   { date: "2026-12-19", level: "j u n i r y", from: 10, to: 13},
   { date: "2026-12-19", level: "Take My Hand", to:  37},
@@ -669,5 +670,4 @@ const CHANGELOG = [
   { date: "2026-12-06", level: "j u n i r y", to:  9, above: "Fairydust", below: "Poltergeist" },
   { date: "2026-12-04", level: "Cataclysm", to: 2, above: "Acu", below: "Lost Love" },
   { date: "2026-12-03", level: "We of the future", to: 38, above : "Limitless Space", below : "Nebula"  },
-  { date: "2026-12-02", level: "Sparkling Hope", to: 9, above : "U L T R A  W I D E", below : "Fairydust" },  
 ];
