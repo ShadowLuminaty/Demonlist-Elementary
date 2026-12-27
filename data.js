@@ -267,6 +267,16 @@ const LEVELS = [
     ]
   },
   {
+    name: "Dash v2",
+    creator: "BlueLite",
+    verifier: "Ayolos73",
+    id: "100417573",
+    video: "https://www.youtube.com/watch?v=9kNHMz3BAAI",
+    minPercent: 68,
+    records: [
+    ]
+  },
+  {
     name: "Brainpower",
     creator: "BrainETR",
     verifier: "Xxsvn",
@@ -570,6 +580,16 @@ const LEVELS = [
     ]
   },
   {
+    name: "InsidiouS",
+    creator: "Wintter",
+    verifier: "Ayolos73",
+    id: "48275252",
+    video: "https://www.youtube.com/watch?v=dJzJ2fPwvGk",
+    minPercent: 67,
+    records: [
+    ]
+  },
+  {
     name: "Platinum Adventure",
     creator: "Jerry4",
     verifier: "Ayolos73",
@@ -620,16 +640,6 @@ const LEVELS = [
 // ============================================================
 const UPCOMING = [
   {
-    name: "Dashv2",
-    creator: "BlueLite",
-    verifier: "Ayolos73",
-    id: "100417573",
-    image: "https://i.ytimg.com/vi/UQZb6TFqPe0/maxresdefault.jpg",
-    video: "https://www.youtube.com/watch?v=UQZb6TFqPe0",
-    status: "En vérification",
-    progress: "48"
-  },
-  {
     name: "Heliopolis Nerfed (Shadow Version)",
     creator: "ShadowLuminaty",
     verifier: "Vérification Ouverte",
@@ -650,6 +660,17 @@ const UPCOMING = [
     status: "En vérification",
     progress: "",
     top :"2-4"
+  },
+  {
+    name: "Dash v3",
+    creator: "AsrielGames",
+    verifier: "Ayolos73",
+    id: "119472045",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0eYY_RbY8m8_ru6_LDHKIsTa5h5w_qkI6AHyTKKKXig&s=10",
+    video: "",
+    status: "En vérification",
+    progress: "",
+    top :"~25"
   },  
 ];
 
@@ -657,6 +678,8 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-12-27", level: "InsidiouS", to: 53},
+  { date: "2026-12-27", level: "Dash v2", to: 25},
   { date: "2026-12-20", level: "Blackfire Backfire (Normal Route)", to: 37, above : "Kingdom", below : "Netrunner (Optation)" },  
   { date: "2026-12-19", level: "Fij 13", to: 11},
   { date: "2026-12-19", level: "j u n i r y", from: 10, to: 13},
@@ -668,6 +691,4 @@ const CHANGELOG = [
   { date: "2026-12-18", level: "lochness", to:  20, above: "Gy", below: "Mechanical RootS" },  
   { date: "2026-12-06", level: "Acropolis", to:  4, above: "Nilscapes", below: "Acu" },
   { date: "2026-12-06", level: "j u n i r y", to:  9, above: "Fairydust", below: "Poltergeist" },
-  { date: "2026-12-04", level: "Cataclysm", to: 2, above: "Acu", below: "Lost Love" },
-  { date: "2026-12-03", level: "We of the future", to: 38, above : "Limitless Space", below : "Nebula"  },
 ];
