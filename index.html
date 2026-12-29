@@ -60,6 +60,34 @@ summary::-webkit-details-marker{display:none}
 .empty{color:var(--mute);padding:24px 0}
 footer{margin-top:44px;color:var(--mute);font-size:.95rem}
 
+/* Onglet Joueurs : style « stats viewer » */
+.main{container-type:inline-size}
+.sv{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;margin-top:34px;align-items:start}
+.sv-list{border:1px dashed var(--line);background:var(--card);max-height:78vh;overflow:auto}
+.sv-row{display:flex;gap:12px;align-items:center;width:100%;padding:13px 16px;background:transparent;border:0;border-bottom:1px dashed var(--line);color:inherit;font:inherit;cursor:pointer;text-align:left}
+.sv-row:last-child{border-bottom:0}
+.sv-row:hover{background:var(--card-hi)}
+.sv-row[aria-current="true"]{background:var(--card-hi);box-shadow:inset 3px 0 0 var(--accent)}
+.sv-rank{flex:0 0 40px;font-weight:800;color:var(--mute)}
+.sv-name{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.sv-pts{color:var(--mute);font-size:.9rem;white-space:nowrap}
+.flag{width:24px;height:18px;object-fit:cover;vertical-align:-3px;margin-right:8px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.sv-card h2 .flag{width:34px;height:25px;vertical-align:-2px;margin-right:12px}
+.sv-card{border:1px dashed var(--line);background:var(--card);padding:24px 26px}
+.sv-card h2{margin:0;font:800 clamp(1.5rem,3vw,2rem)/1.2 var(--font);overflow-wrap:anywhere}
+.sv-sub{color:var(--mute);margin:4px 0 0}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:20px 0 6px}
+.sv-stat{background:var(--bar);border:1px dashed var(--line);padding:12px 14px}
+.sv-stat b{display:block;font-size:1.35rem;line-height:1.2;overflow-wrap:anywhere}
+.sv-stat span{color:var(--mute);font-size:.82rem}
+.sv-card h3{font:700 1.1rem var(--font);margin:22px 0 8px}
+.sv-card ul{margin:0;padding-left:20px}
+.sv-card li{margin:4px 0}
+@container (max-width:720px){
+  .sv{grid-template-columns:minmax(0,1fr)}
+  .sv-list{max-height:320px}
+}
+
 /* Disposition : liste + panneau des changements à droite */
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
 .side{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;background:var(--card);border:1px dashed var(--line);padding:18px 18px 14px}
@@ -141,7 +169,8 @@ let D = {
   SITE,
   LEVELS,
   UPCOMING: typeof UPCOMING !== "undefined" ? UPCOMING : [],
-  CHANGELOG: typeof CHANGELOG !== "undefined" ? CHANGELOG : []
+  CHANGELOG: typeof CHANGELOG !== "undefined" ? CHANGELOG : [],
+  COUNTRIES: typeof COUNTRIES !== "undefined" ? COUNTRIES : {}
 };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // Points officiels de Pointercrate pour une complétion à 100 %, du n°1 au n°150 (relevés sur pointercrate.com/demonlist).
@@ -174,6 +203,23 @@ const link = (u, label) => safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel
 const imgSrc = s => /^(https?:\/\/|[\w\-.\/]+$)/.test(s || "") ? s : "";
 const ordinal = n => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 
+// ---------- Drapeaux (pays des joueurs, renseignés dans data.js : COUNTRIES) ----------
+// Images fournies par flagcdn.com : les emojis de drapeaux ne s’affichent pas sous Windows.
+const countryCode = name => {
+  const c = String((D.COUNTRIES || {})[name] || "").trim().toLowerCase();
+  return /^[a-z]{2}(-[a-z]{2,3})?$/.test(c) ? c : "";
+};
+const countryName = name => {
+  const c = countryCode(name);
+  if (!c) return "";
+  try { return new Intl.DisplayNames(["fr"], { type: "region" }).of(c.toUpperCase()) || c.toUpperCase(); }
+  catch (e) { return c.toUpperCase(); }
+};
+const flag = name => {
+  const c = countryCode(name);
+  return c ? `<img class="flag" src="https://flagcdn.com/w40/${c}.png" srcset="https://flagcdn.com/w80/${c}.png 2x" width="24" height="18" alt="${esc(countryName(name))}" title="${esc(countryName(name))}" loading="lazy">` : "";
+};
+
 // ---------- Décor : carrés violets (positions fixes, générées une fois) ----------
 (function deco() {
   const colors = ["#c9a8ff", "#b58cff", "#8a52f0", "#6a38c8", "#5a2fa8", "#9f7bd8", "#7d5fb0", "#4a2a94"];
@@ -194,6 +240,7 @@ const ordinal = n => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n
 const h = location.hash.slice(1);
 const hashTabs = { joueurs: "joueurs", verifications: "verifs", upcoming: "verifs", legacy: "legacy" };
 let tab = hashTabs[h] || "liste";
+let selectedPlayer = null;   // joueur affiché dans l’onglet Joueurs
 
 // Part des points gagnée avec un « progrès » (record partiel). Modifiable dans data.js : SITE.partialShare
 let PARTIAL = (typeof D.SITE.partialShare === "number") ? D.SITE.partialShare : 0.1;
@@ -202,10 +249,20 @@ const isFull = r => r.percent == null || r.percent >= 100;
 // Calcule le classement des joueurs à partir des niveaux
 function computePlayers() {
   const map = {};
-  const get = n => map[n] || (map[n] = { name: n, points: 0, verified: [], beaten: [], progress: [] });
+  const get = n => map[n] || (map[n] = { name: n, points: 0, verified: [], beaten: [], progress: [], legacy: [], created: [] });
+  const creators = {};
   D.LEVELS.forEach((l, i) => {
     const rank = i + 1, p = pts(rank);
-    if (rank > LIST_SIZE) return; // niveaux legacy : aucun point
+    if (l.creator) (creators[l.creator] = creators[l.creator] || []).push({ l, rank });
+    if (rank > LIST_SIZE) {   // niveaux legacy : listés dans le profil, mais aucun point
+      const seen = new Set();
+      if (l.verifier) { get(l.verifier).legacy.push({ l, rank }); seen.add(l.verifier); }
+      (l.records || []).forEach(r => {
+        if (!isFull(r) || seen.has(r.player)) return;
+        seen.add(r.player); get(r.player).legacy.push({ l, rank, r });
+      });
+      return;
+    }
     if (l.verifier) { const pl = get(l.verifier); pl.points += p; pl.verified.push({ l, rank, p }); }
     // meilleur record de chaque joueur sur ce niveau (le 100 % passe avant un progrès)
     const best = {};
@@ -222,7 +279,9 @@ function computePlayers() {
       (full ? pl.beaten : pl.progress).push({ l, rank, p: gain, r });
     });
   });
-  return Object.values(map).sort((a, b) => b.points - a.points);
+  // les créateurs n’apparaissent dans le classement que s’ils ont aussi des complétions
+  Object.keys(creators).forEach(n => { if (map[n]) map[n].created = creators[n]; });
+  return Object.values(map).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
 }
 
 function ptsLine(l, p, rank) {
@@ -241,9 +300,9 @@ function levelHTML(l, i) {
   const full = all.filter(isFull);
   const part = all.filter(r => !isFull(r)).sort((a, b) => b.percent - a.percent);
   const recs = full.map((r, k) =>
-    `<li><strong>${ordinal(k + 1)} victor</strong> : ${esc(r.player)} <span class="mute">${esc(r.date || "")}</span> ${link(r.video, "vidéo")}</li>`).join("");
+    `<li><strong>${ordinal(k + 1)} victor</strong> : ${flag(r.player)}${esc(r.player)} <span class="mute">${esc(r.date || "")}</span> ${link(r.video, "vidéo")}</li>`).join("");
   const prog = part.map(r =>
-    `<li><strong>${esc(r.percent)}%</strong> : ${esc(r.player)} <span class="mute">${esc(r.date || "")}</span> ${link(r.video, "vidéo")}${r.percent >= l.minPercent ? ` <span class="mute">+${(p * PARTIAL).toFixed(2)} pts</span>` : ` <span class="mute">(sous le minimum)</span>`}</li>`).join("");
+    `<li><strong>${esc(r.percent)}%</strong> : ${flag(r.player)}${esc(r.player)} <span class="mute">${esc(r.date || "")}</span> ${link(r.video, "vidéo")}${r.percent >= l.minPercent ? ` <span class="mute">+${(p * PARTIAL).toFixed(2)} pts</span>` : ` <span class="mute">(sous le minimum)</span>`}</li>`).join("");
   const progSection = l.minPercent && rank <= mainSize()
     ? `<h3>Progrès (à partir de ${esc(l.minPercent)}%)</h3>
       <p class="mute">Atteindre ${esc(l.minPercent)}% du niveau rapporte ${Math.round(PARTIAL * 100)}% des points.</p>
@@ -277,26 +336,49 @@ function levelHTML(l, i) {
   </details>`;
 }
 
-function playerHTML(p, i) {
-  const rank = i + 1;
-  const row = x => `<li>#${x.rank} ${esc(x.l.name)} <span class="mute">+${x.p.toFixed(2)} pts</span> ${x.r ? link(x.r.video, "vidéo") : ""}</li>`;
-  const rowProg = x => `<li>#${x.rank} ${esc(x.l.name)} <strong>${esc(x.r.percent)}%</strong> <span class="mute">+${x.p.toFixed(2)} pts</span> ${link(x.r.video, "vidéo")}</li>`;
-  return `<details class="item">
-    <summary>
-      <div class="info">
-        <h2 class="title">#${rank} – ${esc(p.name)}</h2>
-        <p class="pts">${p.points.toFixed(2)} points</p>
-      </div>
-    </summary>
-    <div class="detail">
-      <h3>Niveaux vérifiés (${p.verified.length})</h3>
-      ${p.verified.length ? `<ul>${p.verified.map(row).join("")}</ul>` : `<p class="mute">Aucun.</p>`}
-      <h3>Niveaux battus (${p.beaten.length})</h3>
-      ${p.beaten.length ? `<ul>${p.beaten.map(row).join("")}</ul>` : `<p class="mute">Aucun.</p>`}
-      <h3>Progrès (${p.progress.length})</h3>
-      ${p.progress.length ? `<ul>${p.progress.map(rowProg).join("")}</ul>` : `<p class="mute">Aucun.</p>`}
+function playerProfile(p, rank) {
+  const done = [...p.verified, ...p.beaten];
+  const main = done.filter(x => x.rank <= mainSize()).length;
+  const ext = done.length - main;
+  const hardest = [...done, ...p.legacy].sort((a, b) => a.rank - b.rank)[0];
+  const tile = (label, value) => `<div class="sv-stat"><b>${value}</b><span>${label}</span></div>`;
+  const vid = x => link((x.r || x.l).video, "vidéo");
+  const pts2 = x => `<span class="mute">+${x.p.toFixed(2)} pts</span>`;
+  const sec = (title, items, fn) => items.length ? `<h3>${title} (${items.length})</h3><ul>${items.map(fn).join("")}</ul>` : "";
+  const byRank = (a, b) => a.rank - b.rank;
+  return `<div class="sv-card" id="sv-card">
+    <h2>${flag(p.name)}${esc(p.name)}</h2>
+    <p class="sv-sub">${rank > 0 ? `Classement #${rank}` : "Non classé"} · ${p.points.toFixed(2)} points${countryName(p.name) ? ` · ${esc(countryName(p.name))}` : ""}</p>
+    <div class="sv-grid">
+      ${tile("Points", p.points.toFixed(2))}
+      ${tile("Niveau le plus dur", hardest ? `#${hardest.rank} ${esc(hardest.l.name)}` : "—")}
+      ${tile(`Main list (top ${mainSize()})`, main)}
+      ${tile("Extended list", ext)}
+      ${tile("Legacy", p.legacy.length)}
+      ${tile("Vérifiés", p.verified.length)}
+      ${tile("Progrès", p.progress.length)}
+      ${tile("Créés", p.created.length)}
     </div>
-  </details>`;
+    ${sec("Niveaux vérifiés", [...p.verified].sort(byRank), x => `<li><span class="mute">#${x.rank}</span> <strong>${esc(x.l.name)}</strong> ${pts2(x)} ${vid(x)}</li>`)}
+    ${sec("Niveaux battus", [...p.beaten].sort(byRank), x => `<li><span class="mute">#${x.rank}</span> <strong>${esc(x.l.name)}</strong> ${pts2(x)} ${vid(x)}</li>`)}
+    ${sec("Progrès", [...p.progress].sort(byRank), x => `<li><span class="mute">#${x.rank}</span> <strong>${esc(x.l.name)}</strong> ${esc(x.r.percent)}% ${pts2(x)} ${vid(x)}</li>`)}
+    ${sec("Niveaux legacy", [...p.legacy].sort(byRank), x => `<li><span class="mute">#${x.rank}</span> <strong>${esc(x.l.name)}</strong> <span class="mute">aucun point</span> ${vid(x)}</li>`)}
+    ${sec("Niveaux créés", [...p.created].sort(byRank), x => `<li><span class="mute">#${x.rank}</span> <strong>${esc(x.l.name)}</strong></li>`)}
+  </div>`;
+}
+
+function playersView(q) {
+  const all = computePlayers();
+  if (!all.length) return "";
+  const ranked = all.map((p, i) => [p, p.points > 0 ? i + 1 : 0]);
+  const shown = ranked.filter(([p]) => !q || p.name.toLowerCase().includes(q));
+  if (!shown.length) return "";
+  const cur = shown.find(([p]) => p.name === selectedPlayer) || shown[0];   // si la recherche écarte le joueur affiché, on passe au premier résultat
+  selectedPlayer = cur[0].name;
+  const rows = shown.map(([p, r]) => `<button type="button" class="sv-row" data-player="${esc(p.name)}"${p.name === selectedPlayer ? ' aria-current="true"' : ""}>
+      <span class="sv-rank">${r ? "#" + r : "–"}</span><span class="sv-name">${flag(p.name)}${esc(p.name)}</span><span class="sv-pts">${p.points.toFixed(2)}</span>
+    </button>`).join("");
+  return `<div class="sv"><div class="sv-list">${rows}</div>${playerProfile(cur[0], cur[1])}</div>`;
 }
 
 function upcomingHTML(u) {
@@ -438,7 +520,7 @@ async function refresh() {
     const text = await res.text();
     stamp();
     if (text === lastText) return;
-    const next = new Function(text + "\n;return { SITE, LEVELS, UPCOMING: typeof UPCOMING !== 'undefined' ? UPCOMING : [], CHANGELOG: typeof CHANGELOG !== 'undefined' ? CHANGELOG : [] };")();
+    const next = new Function(text + "\n;return { SITE, LEVELS, UPCOMING: typeof UPCOMING !== 'undefined' ? UPCOMING : [], CHANGELOG: typeof CHANGELOG !== 'undefined' ? CHANGELOG : [], COUNTRIES: typeof COUNTRIES !== 'undefined' ? COUNTRIES : {} };")();
     lastText = text;
     applyData(next);
   } catch (e) { /* hors ligne, ouverture en local ou erreur dans data.js : on garde les données actuelles */ }
@@ -457,11 +539,13 @@ function render() {
     html = up.filter(u => !q || [u.name, u.creator, u.verifier].some(s => String(s).toLowerCase().includes(q)))
       .map(upcomingHTML).join("");
   } else {
-    html = computePlayers().map((p, i) => [p, i])
-      .filter(([p]) => !q || p.name.toLowerCase().includes(q))
-      .map(([p, i]) => playerHTML(p, i)).join("");
+    html = playersView(q);
   }
+  const oldList = $("#out").querySelector ? $("#out").querySelector(".sv-list") : null;
+  const keepScroll = oldList ? oldList.scrollTop : 0;
   $("#out").innerHTML = html || `<p class="empty">${tab === "legacy" && !q ? `Aucun niveau legacy pour le moment : un niveau y arrive automatiquement à partir du rang ${LIST_SIZE + 1}.` : "Aucun résultat."}</p>`;
+  const newList = $("#out").querySelector ? $("#out").querySelector(".sv-list") : null;
+  if (newList) newList.scrollTop = keepScroll;
   $("#tab-liste").setAttribute("aria-pressed", tab === "liste");
   $("#tab-legacy").setAttribute("aria-pressed", tab === "legacy");
   $("#tab-joueurs").setAttribute("aria-pressed", tab === "joueurs");
@@ -473,6 +557,13 @@ $("#tab-liste").onclick = () => { tab = "liste"; location.hash = "liste"; render
 $("#tab-legacy").onclick = () => { tab = "legacy"; location.hash = "legacy"; render(); };
 $("#tab-joueurs").onclick = () => { tab = "joueurs"; location.hash = "joueurs"; render(); };
 $("#tab-verifs").onclick = () => { tab = "verifs"; location.hash = "verifications"; render(); };
+$("#out").onclick = e => {
+  const b = e.target.closest ? e.target.closest("[data-player]") : null;
+  if (!b) return;
+  selectedPlayer = b.dataset.player;
+  render();
+  if (window.innerWidth <= 900) { const c = document.getElementById("sv-card"); if (c) c.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+};
 $("#search").oninput = render;
 render();
 renderChanges();
