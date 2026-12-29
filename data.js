@@ -713,17 +713,6 @@ const UPCOMING = [
     progress: "",
     top :"~25"
   },  
-  {
-    name: "Bloodbath",
-    creator: "Riot",
-    verifier: "ShadowLuminaty",
-    id: "10565740",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK3cW_SkzKbmYqHNm5Ji2L1m6z3oNGIwMEXJ0W5vf15Q&s=10",
-    video: "",
-    status: "En vérification",
-    progress: "92%, 33-100",
-    top :"1"
-  },    
 ];
 
 const CHANGELOG = [
