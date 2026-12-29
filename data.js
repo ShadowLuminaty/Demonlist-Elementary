@@ -448,7 +448,17 @@ const LEVELS = [
     minPercent: 59,
     records: [
     ]
-  },  
+  },
+  {
+    name: "Mofferoni",
+    creator: "JustJohn",
+    verifier: "Xxsvn",
+    id: "66630029",
+    video: "https://youtu.be/Hwei5Qn_Rws",
+    minPercent: 63,
+    records: [
+    ]
+  },
   {
     name: "Kickback",
     creator: "Wolvyy",
@@ -699,6 +709,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-11-29", level: "Mofferoni", to: 42 },
   { date: "2026-11-29", level: "Ultramarine", to: 30 },
   { date: "2026-12-27", level: "InsidiouS", to: 53},
   { date: "2026-12-27", level: "Dash v2", to: 25},
