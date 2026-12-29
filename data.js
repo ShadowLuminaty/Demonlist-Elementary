@@ -17,6 +17,16 @@ const SITE = {
 // - records  : les autres joueurs qui ont battu le niveau, avec leur preuve vidéo
 const LEVELS = [
   {
+    name: "Bloodbath",
+    creator: "Riot",
+    verifier: "ShadowLuminaty",
+    id: "10565740",
+    video: "https://youtu.be/EN0PVZpCE4g",
+    minPercent: 70,
+    records: [
+    ]
+  },
+  {
     name: "Lost Love",
     creator: "TheBlackHell",
     verifier: "Xxsvn",
@@ -720,6 +730,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-12-29", level: "Bloodbath", to: 1 },
   { date: "2026-12-29", level: "Absolute Garbage", to: 46 },
   { date: "2026-12-29", level: "Mofferoni", to: 42 },
   { date: "2026-12-29", level: "Ultramarine", to: 30 },
