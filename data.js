@@ -455,7 +455,7 @@ const LEVELS = [
     verifier: "Xxsvn",
     id: "66630029",
     video: "https://youtu.be/Hwei5Qn_Rws",
-    minPercent: 63,
+    minPercent: 65,
     records: [
     ]
   },
