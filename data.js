@@ -607,6 +607,7 @@ const LEVELS = [
     video: "https://www.youtube.com/watch?v=dJzJ2fPwvGk",
     minPercent: 67,
     records: [
+      { player: "Xxsvn", video: "https://youtu.be/cG3IxtMealg", date: "2026-12-29" },
     ]
   },
   {
