@@ -83,6 +83,13 @@ footer{margin-top:44px;color:var(--mute);font-size:.95rem}
 .sv-card h3{font:700 1.1rem var(--font);margin:22px 0 8px}
 .sv-card ul{margin:0;padding-left:20px}
 .sv-card li{margin:4px 0}
+.tiers{margin:0;line-height:2}
+.tiers .sep{color:var(--mute);font-weight:500;font-size:1rem}
+.t-main{font-weight:800;font-size:1.2rem;color:#fff}
+.t-ext{font-weight:500;font-size:1rem;color:#c6c1de}
+.t-leg{font-style:italic;font-weight:500;font-size:.82rem;color:#7d7699}
+.legend{margin:10px 0 0;font-size:.85rem;color:var(--mute)}
+.legend span{margin-right:10px}
 @container (max-width:720px){
   .sv{grid-template-columns:minmax(0,1fr)}
   .sv-list{max-height:320px}
@@ -346,6 +353,18 @@ function playerProfile(p, rank) {
   const pts2 = x => `<span class="mute">+${x.p.toFixed(2)} pts</span>`;
   const sec = (title, items, fn) => items.length ? `<h3>${title} (${items.length})</h3><ul>${items.map(fn).join("")}</ul>` : "";
   const byRank = (a, b) => a.rank - b.rank;
+  // Listes « à la Pointercrate » : une phrase de noms séparés par des virgules, le style dépend de la liste
+  // (main list : blanc gras grand · extended : gris clair moyen · legacy : italique gris foncé petit)
+  const vAll = [...p.verified, ...p.legacy.filter(x => !x.r)];
+  const bAll = [...p.beaten, ...p.legacy.filter(x => x.r)];
+  const tierSpan = x => {
+    const cls = x.rank > LIST_SIZE ? "t-leg" : x.rank > mainSize() ? "t-ext" : "t-main";
+    const tip = `#${x.rank}` + (x.p != null ? ` · +${x.p.toFixed(2)} pts` : "");
+    return `<span class="${cls}" title="${esc(tip)}">${esc(x.l.name)}</span>`;
+  };
+  const tiers = (title, items) => items.length
+    ? `<h3>${title} (${items.length})</h3><p class="tiers">${[...items].sort(byRank).map(tierSpan).join('<span class="sep">, </span>')}</p>`
+    : "";
   return `<div class="sv-card" id="sv-card">
     <h2>${flag(p.name)}${esc(p.name)}</h2>
     <p class="sv-sub">${rank > 0 ? `Classement #${rank}` : "Non classé"} · ${p.points.toFixed(2)} points${countryName(p.name) ? ` · ${esc(countryName(p.name))}` : ""}</p>
@@ -355,14 +374,14 @@ function playerProfile(p, rank) {
       ${tile(`Main list (top ${mainSize()})`, main)}
       ${tile("Extended list", ext)}
       ${tile("Legacy", p.legacy.length)}
-      ${tile("Vérifiés", p.verified.length)}
+      ${tile("Vérifiés", vAll.length)}
       ${tile("Progrès", p.progress.length)}
       ${tile("Créés", p.created.length)}
     </div>
-    ${sec("Niveaux vérifiés", [...p.verified].sort(byRank), x => `<li><span class="mute">#${x.rank}</span> <strong>${esc(x.l.name)}</strong> ${pts2(x)} ${vid(x)}</li>`)}
-    ${sec("Niveaux battus", [...p.beaten].sort(byRank), x => `<li><span class="mute">#${x.rank}</span> <strong>${esc(x.l.name)}</strong> ${pts2(x)} ${vid(x)}</li>`)}
+    <p class="legend"><span class="t-main">Main list</span><span class="t-ext">Extended list</span><span class="t-leg">Legacy</span></p>
+    ${tiers("Niveaux vérifiés", vAll)}
+    ${tiers("Niveaux battus", bAll)}
     ${sec("Progrès", [...p.progress].sort(byRank), x => `<li><span class="mute">#${x.rank}</span> <strong>${esc(x.l.name)}</strong> ${esc(x.r.percent)}% ${pts2(x)} ${vid(x)}</li>`)}
-    ${sec("Niveaux legacy", [...p.legacy].sort(byRank), x => `<li><span class="mute">#${x.rank}</span> <strong>${esc(x.l.name)}</strong> <span class="mute">aucun point</span> ${vid(x)}</li>`)}
     ${sec("Niveaux créés", [...p.created].sort(byRank), x => `<li><span class="mute">#${x.rank}</span> <strong>${esc(x.l.name)}</strong></li>`)}
   </div>`;
 }
