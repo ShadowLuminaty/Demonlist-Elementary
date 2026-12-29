@@ -737,3 +737,12 @@ const CHANGELOG = [
   { date: "2026-12-06", level: "Acropolis", to:  4, above: "Nilscapes", below: "Acu" },
   { date: "2026-12-06", level: "j u n i r y", to:  9, above: "Fairydust", below: "Poltergeist" },
 ];
+
+const COUNTRIES = {
+  "Xxsvn": "FR",
+  "ShadowLuminaty": "FR",
+  "DraNoX": "FR",
+  "Ayolos73": "FR",
+  "garyv9": "FR"
+};  
+};
