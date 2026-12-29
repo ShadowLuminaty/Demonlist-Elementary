@@ -491,6 +491,16 @@ const LEVELS = [
     ]
   },
   {
+    name: "Absolute Garbage",
+    creator: "Bli",
+    verifier: "Xxsvn",
+    id: "83158255",
+    video: "https://youtu.be/K48byLKhqko",
+    minPercent: 70,
+    records: [
+    ]
+  },
+  {
     name: "Oxidize",
     creator: "The Goola",
     verifier: "Xxsvn",
@@ -710,6 +720,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-12-29", level: "Absolute Garbage", to: 46 },
   { date: "2026-12-29", level: "Mofferoni", to: 42 },
   { date: "2026-12-29", level: "Ultramarine", to: 30 },
   { date: "2026-12-27", level: "InsidiouS", to: 53},
