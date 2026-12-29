@@ -744,5 +744,4 @@ const COUNTRIES = {
   "DraNoX": "FR",
   "Ayolos73": "FR",
   "garyv9": "FR"
-};  
 };
