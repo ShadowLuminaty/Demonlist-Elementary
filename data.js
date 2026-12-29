@@ -699,6 +699,7 @@ const CHANGELOG = [
   // { date: "2026-11-21", level: "Nom du niveau", to: 1 },             // ajouté à la place n°1
   // { date: "2026-11-21", level: "Nom du niveau", from: 12, to: 2 },   // monté (ou descendu si "to" est plus grand)
   // { date: "2026-11-21", level: "Nom du niveau", from: 5 },           // retiré de la liste
+  { date: "2026-11-29", level: "Ultramarine", to: 30 },
   { date: "2026-12-27", level: "InsidiouS", to: 53},
   { date: "2026-12-27", level: "Dash v2", to: 25},
   { date: "2026-12-20", level: "Blackfire Backfire (Normal Route)", to: 37, above : "Kingdom", below : "Netrunner (Optation)" },  
