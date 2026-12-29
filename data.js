@@ -322,6 +322,16 @@ const LEVELS = [
     ] 
   },
   {
+    name: "Ultramarine",
+    creator: "BranSilver",
+    verifier: "Xxsvn",
+    id: "58627103",
+    video: "https://youtu.be/gQRy4Q91rCI",
+    minPercent: 68,
+    records: [
+    ] 
+  },
+  {
     name: "B",
     creator: "motleyorc",
     verifier: "Ayolos73",
