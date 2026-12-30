@@ -723,6 +723,17 @@ const UPCOMING = [
     status: "En vérification",
     progress: "45%, 56-100",
     top :"1"
+  },
+  {
+    name: "Silhouette",
+    creator: "Havok",
+    verifier: "ShadowLuminaty",
+    id: "7018102",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBIBQ8YzCfaTguVWUqi062zraiQ1UcdSwzgHVHOkVr_Q&s=10",
+    video: "https://www.youtube.com/watch?v=SyeXyBJaZPI",
+    status: "En vérification",
+    progress: "20%, 50-100%",
+    top :"~15"
   },  
 ];
 
