@@ -713,6 +713,17 @@ const UPCOMING = [
     progress: "",
     top :"~25"
   },  
+  {
+    name: "Carcano",
+    creator: "Asuith",
+    verifier: "Xxsvn",
+    id: "64148732",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl8etazV9PO3UO4n5SP0TJPepY-G-QfYSQsNRj6agjpQ&s=10",
+    video: "https://www.youtube.com/watch?v=y4sQgpniOTA",
+    status: "En vérification",
+    progress: "45%, 56-100",
+    top :"1"
+  },  
 ];
 
 const CHANGELOG = [
